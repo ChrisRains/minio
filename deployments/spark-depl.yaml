@@ -1,0 +1,53 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: spark-deployment
+  namespace: minio-namespace
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: spark-app
+  template:
+    metadata:
+      labels:
+        app: spark-app
+        group: minio
+      namespace: minio-namespace    
+    spec:
+      containers:
+      - name: spark-container
+        image: chrisrains_spark:0.1
+        ports:
+        - containerPort: 8080       # Master Web UI
+        - containerPort: 7077       # Master Port for job submissions
+        - containerPort: 8081       # Worker Web UI
+        - containerPort: 4040       # Additional Spark job UI ports for more jobs
+        - containerPort: 4041
+        - containerPort: 4042
+        - containerPort: 4043
+        - containerPort: 4044
+        - containerPort: 4045
+        - containerPort: 18080      # Spark History Server
+        - containerPort: 8888       # Jupyter Notebook
+        - containerPort: 10000      # Thrift Server  JDBC Connect, e.g. dBeaver
+        - containerPort: 15002      # Spark connect
+        env:
+          - name: AWS_ACCESS_KEY_ID
+            value: admin
+          - name: AWS_SECRET_ACCESS_KEY
+            value: password
+          - name: AWS_REGION
+            value: us-east-1
+#        command:
+#        - /bin/bash
+#        - -c
+#        args:
+#        - minio server /data --console-address :9001
+        resources:
+          limits:
+            cpu: "6"
+            memory: "6000Mi"
+          requests:
+            cpu: "0.2"  
+            memory: "256Mi"

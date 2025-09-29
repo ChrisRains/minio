@@ -30,6 +30,11 @@ so let's also get this container running :
 and now we have a GUI to play around :-) 
 http://localhost:30011
 
+let's setup a local Spark server: 
+[spark.md](spark.md)
+http://localhost:8080
+
+
 
 
 

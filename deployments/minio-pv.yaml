@@ -8,7 +8,7 @@ spec:
     - ReadOnlyMany
     - ReadWriteMany
   capacity:
-    storage: 10Gi
+    storage: 100Gi
   claimRef:
     apiVersion: v1
     kind: PersistentVolumeClaim
@@ -32,7 +32,7 @@ spec:
     - ReadWriteOnce
   resources:
     requests:
-      storage: 10Gi
+      storage: 100Gi
   storageClassName: local-path
   volumeMode: Filesystem
   volumeName: pv-data-minio1

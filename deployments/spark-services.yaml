@@ -1,0 +1,78 @@
+apiVersion: v1
+kind: Service
+metadata:      
+  name: spark-services
+  namespace: minio-namespace  
+spec:
+  ports:
+    - name: spark-8080   # Master Web UI
+      nodePort: 30050
+      port: 30050
+      protocol: TCP
+      targetPort: 8080
+    - name: spark-7077  # Master port for job submissions
+      nodePort: 30051
+      port: 30051
+      protocol: TCP
+      targetPort: 7077
+    - name: spark-8081  # Worker Web UI
+      nodePort: 30052
+      port: 30052
+      protocol: TCP
+      targetPort: 8081
+    - name: spark-4040   # Additional Spark job UI ports for more jobs
+      nodePort: 30060
+      port: 30060
+      protocol: TCP
+      targetPort: 4040   
+    - name: spark-4041
+      nodePort: 30061
+      port: 30061
+      protocol: TCP
+      targetPort: 4041
+    - name: spark-4042
+      nodePort: 30062
+      port: 30062
+      protocol: TCP
+      targetPort: 4042
+    - name: spark-4043
+      nodePort: 30063
+      port: 30063
+      protocol: TCP
+      targetPort: 4043
+    - name: spark-4044
+      nodePort: 30064
+      port: 30064
+      protocol: TCP
+      targetPort: 4044
+    - name: spark-4045
+      nodePort: 30065
+      port: 30065
+      protocol: TCP
+      targetPort: 4045
+    - name: spark-18080    # Spark History Server
+      nodePort: 30053
+      port: 30053
+      protocol: TCP
+      targetPort: 18080
+    - name: spark-8888    # Jupyter Notebook
+      nodePort: 30054
+      port: 30054
+      protocol: TCP
+      targetPort: 8888
+    - name: spark-thrift   # Spark Thrift Server
+      nodePort: 30070
+      port: 30070
+      protocol: TCP
+      targetPort: 10000
+    - name: spark-connect   # Spark Connect Server
+      nodePort: 30071
+      port: 30071
+      protocol: TCP
+      targetPort: 15002
+    
+  selector:
+    app: spark-app
+  sessionAffinity: None
+  type: NodePort
+  

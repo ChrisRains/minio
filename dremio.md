@@ -1,6 +1,7 @@
 # Install Dremio 
 
-Dremio offers a Web GUI to several different datasources, including a Nessie Iceberg Store :-) 
+Dremio offers a Web GUI to several different datasources, including a Nessie Iceberg Store :-). 
+A small drawback is, that currently dremio is not supporting AVRO.
 
 so let's install the dremio container:
 
