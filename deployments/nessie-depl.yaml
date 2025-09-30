@@ -20,25 +20,28 @@ spec:
         image: projectnessie/nessie:latest
         ports:
         - containerPort: 19120
-        env:
-        - name: QUARKUS_PROFILE
-          value: prod
-        - name: QUARKUS_HTTP_PORT
-          value: "19120"
-        - name: QUARKUS_LOG_CONSOLE_FORMAT
-          value: "%d{yyyy-MM-dd HH:mm:ss} %-5p [%c{1.}] (%t) %s%e%n"
-        - name: QUARKUS_LOG_LEVEL
-          value: INFO
-        - name: nessie.version.store.type
-          value: JDBC
-        - name: quarkus.datasource.jdbc.url
-          value: "jdbc:postgresql://host.docker.internal:5432/nessie2"
-        - name: quarkus.datasource.username
-          value: nessie2_admin
-        - name: quarkus.datasource.password
-          value: nessie_password
-        - name: CATALOG_S3_PATH__STYLE__ACCESS
-          value: "true"
+        envFrom:
+          - configMapRef:
+              name: nessie-configmap
+#        env:
+#        - name: QUARKUS_PROFILE
+#          value: prod
+#        - name: QUARKUS_HTTP_PORT
+#          value: "19120"
+#        - name: QUARKUS_LOG_CONSOLE_FORMAT
+#          value: "%d{yyyy-MM-dd HH:mm:ss} %-5p [%c{1.}] (%t) %s%e%n"
+#        - name: QUARKUS_LOG_LEVEL
+#          value: INFO
+#        - name: nessie.version.store.type
+#          value: JDBC
+#        - name: quarkus.datasource.jdbc.url
+#          value: "jdbc:postgresql://postgres-internal:5432/ps_db"
+#        - name: quarkus.datasource.username
+#          value: ps_user
+#        - name: quarkus.datasource.password
+#          value: SecurePassword
+#        - name: CATALOG_S3_PATH__STYLE__ACCESS
+#          value: "true"
 # JDBC2 setup not yet working for me
 #        - name: nessie.version.store.type
 #          value: JDBC2

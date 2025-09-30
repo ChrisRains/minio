@@ -15,7 +15,7 @@ spec:
     name: pvc-data-minio1
     namespace: minio-namespace
   hostPath:
-    path: /mnt/c/_Rancher/data/minio/pv1
+    path: /mnt/d/_Rancher/data/minio/pv1
   persistentVolumeReclaimPolicy: Retain
   storageClassName: local-path
   volumeMode: Filesystem

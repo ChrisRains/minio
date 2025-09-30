@@ -32,9 +32,24 @@ http://localhost:30011
 
 let's setup a local Spark server: 
 [spark.md](spark.md)
-http://localhost:8080
+<br>Web UI Spark Master: http://localhost:8080
+<br>Thrift Server: Port 10000     --> connection via JDBC, e.g. DBeaver
+<br>Connect Server: Port 15002    --> for connection from PySpark
 
-
+Spark Ports: 
+<br>8080 Master Web UI
+<br>7077 Master port for job submissions
+<br>8081 Worker Web UI
+<br>4040 Additional Spark job UI ports for more jobs
+<br>4041 
+<br>4042
+<br>4043
+<br>4044
+<br>4045
+<br>18080 Spark History Server
+<br>8888  Jupyter Notebook
+<br>10000 Thrift Server
+<br>15002 Connect Server
 
 
 

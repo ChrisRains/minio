@@ -24,15 +24,18 @@ spec:
         volumeMounts:
         - mountPath: "/data"
           name: vol-data-minio1
-        env:
-        - name: MINIO_ROOT_USER
-          value: admin
-        - name: MINIO_ROOT_PASSWORD
-          value: password
-        - name: MINIO_DOMAIN
-          value: minio
-        - name: MINIO_REGION
-          value: us-east-1
+        envFrom:
+          - configMapRef:
+              name: minio-configmap
+#        env:
+#        - name: MINIO_ROOT_USER
+#          value: admin
+#        - name: MINIO_ROOT_PASSWORD
+#          value: password
+#        - name: MINIO_DOMAIN
+#          value: minio
+#        - name: MINIO_REGION
+#          value: us-east-1
         command:
         - /bin/bash
         - -c

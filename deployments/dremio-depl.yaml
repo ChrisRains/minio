@@ -44,8 +44,8 @@ spec:
           name: vol-data-dremio-local
         resources:
           limits:
-            cpu: "2" 
-            memory: "2048Mi"  
+            cpu: "4"
+            memory: "4096"
           requests:
             cpu: "0.2"  
             memory: "256Mi"

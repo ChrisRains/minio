@@ -10,15 +10,15 @@ c:\spark\hadoop\bin
 Now we need to add some environment variables in windows: 
 
 SPARK_HOME = C:\spark\spark-3.5.6-bin-hadoop3
-HADOOP_HOME = C:\spark\hadoop
-AWS_PACKAGES = ("bundle" "url-connection-client" )
-AWS_REGION = us-east-1
-AWS_SDK_VERSION 2.17.230
-MINIO_REGION = us-east-1
+<br>HADOOP_HOME = C:\spark\hadoop
+<br>AWS_PACKAGES = ("bundle" "url-connection-client" )
+<br>AWS_REGION = us-east-1
+<br>AWS_SDK_VERSION 2.17.230
+<br>MINIO_REGION = us-east-1
 
 and finally add the following directories to PATH:
 %SPARK_HOME%\bin
-%HADOOP_HOME%\bin
+<br>%HADOOP_HOME%\bin
 
 Now we need to download some jars and simply copy then to our SPARK_HOME/jars directory:
 <br>iceberg-spark-runtime-3.5_2.12-1.9.2.jar

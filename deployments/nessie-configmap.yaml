@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: nessie-configmap
+  namespace: minio-namespace
+  labels:
+    app: nessie-app
+data:
+  QUARKUS_PROFILE: prod
+  QUARKUS_HTTP_PORT: "19120"
+  QUARKUS_LOG_CONSOLE_FORMAT: "%d{yyyy-MM-dd HH:mm:ss} %-5p [%c{1.}] (%t) %s%e%n"
+  QUARKUS_LOG_LEVEL: INFO
+  nessie.version.store.type: JDBC
+  quarkus.datasource.jdbc.url: "jdbc:postgresql://postgres-internal:5432/ps_db"
+  quarkus.datasource.username: ps_user
+  quarkus.datasource.password: SecurePassword
+  CATALOG_S3_PATH__STYLE__ACCESS: "true"
